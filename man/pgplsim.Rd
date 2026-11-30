@@ -28,14 +28,17 @@ An intercept is not included in the index.}
 and \code{index}.}
 
 \item{family}{A family object describing the response distribution and
-link function. Currently, \code{binomial()} and \code{poisson()} are supported.}
+link function. Currently, \code{gaussian(link = "identity")},
+\code{binomial(link = "logit")}, and \code{poisson(link = "log")}
+are supported.}
 
 \item{offset}{Optional numeric offset on the linear-predictor scale for
 Poisson models. For an exposure such as population or person-time,
 supply its logarithm; for example, \code{offset = log(population)}.
 The offset must have the same length as the number of rows in \code{data}.
 Missing offset values are handled jointly with missing values in the
-model variables. Offsets are currently not supported for binomial models.}
+model variables. Offsets are currently not supported for Gaussian
+or binomial models.}
 
 \item{M}{Optional positive integer controlling the spline basis
 construction. If \code{NULL}, the default is

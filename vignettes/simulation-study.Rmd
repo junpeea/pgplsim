@@ -576,6 +576,7 @@ ordering_hat <- order(
   u_hat
 )
 
+
 plot(
   dat_one$u[ordering_true],
   dat_one$phi[ordering_true],
@@ -583,8 +584,13 @@ plot(
   lwd = 2,
   xlab = "Single index",
   ylab = "Smooth function",
-  main = "True and estimated nonlinear functions"
+  main = "True and estimated nonlinear functions",
+  ylim = range(
+    c(dat_one$phi, smooth_hat),
+    na.rm = TRUE
+  )
 )
+
 
 lines(
   u_hat[ordering_hat],

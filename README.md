@@ -14,6 +14,7 @@ The package provides a unified framework for modeling nonlinear covariate effect
 
 The current release supports:
 
+- Continuous outcomes via Gaussian identity-link regression
 - Binary outcomes via logistic regression
 - Count outcomes via Poisson regression
 - Penalized B-spline estimation
@@ -207,6 +208,40 @@ Potential future extensions include:
 
 ---
 
+## Gaussian PGPLSIM (identity link)
+
+Gaussian support uses the same normalized single-index model and
+penalized B-spline method as the generalized families. The smoothing
+multiplier stored in `fit$lambda` is the coefficient multiplying the
+penalty (the manuscript's squared lambda). The adjusted residual
+variance is RSS divided by the effective residual degrees of freedom.
+
+```r
+set.seed(2026)
+n <- 160
+d <- data.frame(x1 = rnorm(n), z1 = runif(n, -1, 1),
+                z2 = runif(n, -1, 1), z3 = runif(n, -1, 1))
+u <- as.matrix(d[c("z1", "z2", "z3")]) %*% rep(1 / sqrt(3), 3)
+d$y <- 0.7 * d$x1 + sin(2 * u) + rnorm(n, sd = 0.5)
+fit <- pgplsim(y ~ x1, index = ~ z1 + z2 + z3,
+               data = d, family = gaussian(), M = 5)
+summary(fit)
+predict(fit, type = "response") # identical to link scale
+# Four analytic covariance choices from Sections 4–5 of Lu (2026):
+V <- vcov(fit, type = "leverage")
+boot <- bootstrap_pgplsim(fit, B = 20, method = "case", seed = 42)
+vcov(fit, type = "bootstrap", bootstrap = boot)
+```
+
+For Gaussian models, offsets and outcome-stratified bootstrapping are
+not supported. The Gaussian summary reports asymptotic normal-reference linear-coefficient
+inference; effective residual degrees of freedom are used in estimating
+residual dispersion, not to select a t reference distribution. Index-parameter
+standard errors are supplied separately. Analytic and bootstrap
+uncertainty estimates should be assessed by simulation.
+
+---
+
 ## Main features
 
 - Generalized partially linear single-index models
@@ -297,7 +332,7 @@ vignette(
 )
 ```
 
-Introduces GPLSIM estimation, prediction, plotting, Poisson offsets, and inference.
+Introduces GPLSIM estimation for Gaussian, binomial, and Poisson outcomes, prediction, plotting, Poisson offsets, and inference.
 
 ### Simulation study
 
@@ -377,36 +412,3 @@ https://github.com/junpeea/pgplsim/issues
 ## License
 
 MIT © 2026 Yoon-Bae Jun
-
-
-## Gaussian PGPLSIM (identity link)
-
-Gaussian support uses the same normalized single-index model and
-penalized B-spline method as the generalized families. The smoothing
-multiplier stored in `fit$lambda` is the coefficient multiplying the
-penalty (the manuscript's squared lambda). The adjusted residual
-variance is RSS divided by the effective residual degrees of freedom.
-
-```r
-set.seed(2026)
-n <- 160
-d <- data.frame(x1 = rnorm(n), z1 = runif(n, -1, 1),
-                z2 = runif(n, -1, 1), z3 = runif(n, -1, 1))
-u <- as.matrix(d[c("z1", "z2", "z3")]) %*% rep(1 / sqrt(3), 3)
-d$y <- 0.7 * d$x1 + sin(2 * u) + rnorm(n, sd = 0.5)
-fit <- pgplsim(y ~ x1, index = ~ z1 + z2 + z3,
-               data = d, family = gaussian(), M = 5)
-summary(fit)
-predict(fit, type = "response") # identical to link scale
-# Four analytic covariance choices from Sections 4–5 of Lu (2026):
-V <- vcov(fit, type = "leverage")
-boot <- bootstrap_pgplsim(fit, B = 20, method = "case", seed = 42)
-vcov(fit, type = "bootstrap", bootstrap = boot)
-```
-
-For Gaussian models, offsets and outcome-stratified bootstrapping are
-not supported. The Gaussian summary reports asymptotic normal-reference linear-coefficient
-inference; effective residual degrees of freedom are used in estimating
-residual dispersion, not to select a t reference distribution. Index-parameter
-standard errors are supplied separately. Analytic and bootstrap
-uncertainty estimates should be assessed by simulation.

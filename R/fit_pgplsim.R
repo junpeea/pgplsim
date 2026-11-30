@@ -1408,14 +1408,17 @@ findLogLik_pois_pkg <- function(Y, X, Z, C, alpha, beta, gamma, lambda, qn) {
 #'   and `index`.
 #'
 #' @param family A family object describing the response distribution and
-#'   link function. Currently, `binomial()` and `poisson()` are supported.
+#'   link function. Currently, `gaussian(link = "identity")`,
+#'   `binomial(link = "logit")`, and `poisson(link = "log")`
+#'   are supported.
 #'
 #' @param offset Optional numeric offset on the linear-predictor scale for
 #'   Poisson models. For an exposure such as population or person-time,
 #'   supply its logarithm; for example, `offset = log(population)`.
 #'   The offset must have the same length as the number of rows in `data`.
 #'   Missing offset values are handled jointly with missing values in the
-#'   model variables. Offsets are currently not supported for binomial models.
+#'   model variables. Offsets are currently not supported for Gaussian
+#'   or binomial models.
 #'
 #' @param M Optional positive integer controlling the spline basis
 #'   construction. If `NULL`, the default is
