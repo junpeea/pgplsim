@@ -147,3 +147,47 @@ estimation, and bootstrap inference.
 - Minimum R version: 4.4.0
 - License: MIT
 - No reverse dependencies are known.
+
+## Final Win-builder verification
+
+The frozen source tarball prepared for CRAN submission was
+additionally checked using Win-builder under R-devel on
+December 1, 2026.
+
+Test environment:
+
+- Windows Server 2022 x64
+- R-devel (unstable), 2026-11-17, r90926
+- GCC 14.3.0
+
+The check completed with:
+
+- 0 ERRORs
+- 0 WARNINGs
+- 1 NOTE
+
+The only NOTE was:
+
+    checking CRAN incoming feasibility ... NOTE
+    New submission
+
+This NOTE is expected for an initial CRAN submission.
+
+Package installation, examples, unit tests, vignette
+rebuilding, and PDF and HTML reference manual checks
+all completed successfully.
+
+The unit-test results were:
+
+- 403 passing expectations
+- 0 failures
+- 0 warnings
+- 1 intentional CRAN-specific test skip
+
+Unit testing required 11.17 seconds of elapsed time,
+with a CPU-to-elapsed-time ratio of approximately 0.999.
+
+These results are consistent with the previous local
+and cross-platform validation results. Neither the
+previously observed CPU-time NOTEs nor the local
+time-verification NOTE occurred in this check.
