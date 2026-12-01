@@ -78,18 +78,57 @@ and Poisson offset handling.
 
 ## Local Windows check
 
-Windows 11 x64, R 4.4.0:
+The final source tarball was checked using
+R CMD check --as-cran on Windows 11 x64 with R 4.4.0.
+
+The initial check reported:
 
 - 0 ERRORs
 - 0 WARNINGs
-- 1 NOTE
+- 3 NOTEs
 
-The NOTE was:
+One NOTE concerned Pandoc availability. This was resolved
+by making the existing RStudio-provided Pandoc installation
+(version 3.6.3) accessible through the system PATH.
 
-    checking for future file timestamps ... unable to verify current time
+The follow-up check of the same source tarball reported:
 
-This NOTE appears to be related to local environment time
-verification. It did not occur in the standard R-hub checks.
+- 0 ERRORs
+- 0 WARNINGs
+- 2 NOTEs
+
+The remaining NOTEs were:
+
+    checking CRAN incoming feasibility ... NOTE
+    New submission
+
+and
+
+    checking for future file timestamps ... NOTE
+    unable to verify current time
+
+The first NOTE is expected for an initial CRAN submission.
+The second appears to be related to local environment time
+verification and did not occur in the standard R-hub checks.
+
+The final local unit test results were:
+
+- 403 passing expectations
+- 0 failures
+- 0 warnings
+- 1 intentional CRAN-specific test skip
+
+Unit testing required approximately 12.7 seconds of
+elapsed time, with a CPU-to-elapsed-time ratio of 0.952.
+No additional numerical-library thread restrictions
+were applied during the local Windows check.
+
+All examples, vignette rebuilding checks, and PDF and HTML
+reference manual checks completed successfully.
+
+No package source code, documentation, dependencies, or
+unit tests were modified between the initial and follow-up
+checks.
 
 ## Package functionality
 
